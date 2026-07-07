@@ -1,6 +1,3 @@
-
-
-
 import { useCart } from "../context/CartContext.jsx";
 
 export default function ProductCard({ product }) {
@@ -22,15 +19,15 @@ export default function ProductCard({ product }) {
           <span className="product-price">₹{product.price.toFixed(2)}</span>
           {inCart ? (
             <div className="quantity-control">
-              <button 
-                className="btn btn-qty" 
+              <button
+                className="btn btn-qty"
                 onClick={() => decrementItem(product.id)}
               >
                 −
               </button>
               <span className="qty-display">{quantity}</span>
-              <button 
-                className="btn btn-qty" 
+              <button
+                className="btn btn-qty"
                 onClick={() => addItem(product)}
               >
                 +

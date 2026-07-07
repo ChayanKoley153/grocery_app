@@ -1,5 +1,5 @@
 import { Link, NavLink } from "react-router-dom";
-import { useCart } from "../context/CartContext.jsx";
+import { useCart } from "../../context/CartContext.jsx";
 
 function CartIcon() {
   return (

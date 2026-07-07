@@ -1,5 +1,5 @@
-import CatalogControls from "../components/CatalogControls.jsx";
-import ProductList from "../components/ProductList.jsx";
+import CatalogControls from "../components/catalogControl/CatalogControls.jsx";
+import ProductList from "../components/productList/ProductList.jsx";
 import { useCatalogFilters } from "../hooks/useCatalogFilters.js";
 
 export default function HomePage() {
@@ -16,8 +16,8 @@ export default function HomePage() {
   return (
     <section className="catalog-page">
       <div className="catalog-intro">
-        <h2>Today's picks</h2>
-        <p>Fresh items, straight into your basket.</p>
+        <h2>Fresh Picks for You ✨</h2>
+        <p>Handpicked items delivered to your doorstep</p>
       </div>
 
       <CatalogControls

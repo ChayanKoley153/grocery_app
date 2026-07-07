@@ -1,4 +1,6 @@
-import ProductCard from "./ProductCard.jsx";
+import ProductCard from "../productCard/ProductCard";
+
+
 
 export default function ProductList({ products }) {
   if (products.length === 0) {

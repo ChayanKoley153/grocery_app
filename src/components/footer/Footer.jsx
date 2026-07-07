@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { CATEGORIES } from "../data/products.js";
+import { CATEGORIES } from "../../data/products.js";
 
 export default function Footer() {
   const year = new Date().getFullYear();

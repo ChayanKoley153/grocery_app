@@ -1,11 +1,13 @@
 import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext.jsx";
-import CartList from "../components/CartList.jsx";
-import CouponForm from "../components/CouponForm.jsx";
-import OrderSummary from "../components/OrderSummary.jsx";
+import CartList from "../components/cartList/CartList.jsx";
+import CouponForm from "../components/couponForm/CouponForm.jsx";
+import OrderSummary from "../components/orderSummary/OrderSummary.jsx";
+
+
 import Swal from "sweetalert2";
 
-export default function CartPage() {
+export default function Cart() {
   const { canUndo, undo, clearCart, cart } = useCart();
 
   const handleClearCart = () => {
@@ -81,7 +83,7 @@ export default function CartPage() {
             <span className="section-title">Cart Items</span>
             <span className="item-count">{cart.length} items</span>
           </div>
-          
+
           {cart.length === 0 ? (
             <div className="empty-cart-message">
               <span className="empty-icon">🛒</span>

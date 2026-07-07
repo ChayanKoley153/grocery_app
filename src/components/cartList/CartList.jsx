@@ -1,5 +1,5 @@
-import { useCart } from "../context/CartContext.jsx";
-import CartItem from "./CartItem.jsx";
+import { useCart } from "../../context/CartContext.jsx";
+import CartItem from "../cartItem/CartItem.jsx";
 
 export default function CartList() {
   const { cart } = useCart();

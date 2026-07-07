@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { useCart } from "../context/CartContext.jsx";
+import { useCart } from "../../context/CartContext.jsx";
 
 export default function CouponForm() {
   const { applyCoupon } = useCart();
   const [code, setCode] = useState("");
-  const [feedback, setFeedback] = useState(null); 
+  const [feedback, setFeedback] = useState(null);
 
   function handleApply() {
     const trimmed = code.trim();

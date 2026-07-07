@@ -1,4 +1,4 @@
-import { useCart } from "../context/CartContext.jsx";
+import { useCart } from "../../context/CartContext.jsx";
 
 export default function ProductCard({ product }) {
   const { cart, addItem, decrementItem } = useCart();

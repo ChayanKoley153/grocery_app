@@ -2,7 +2,7 @@ import { createContext, useContext, useReducer, useEffect, useMemo } from "react
 import { Storage } from "../utils/storage.js";
 import { Discount } from "../utils/discount.js";
 import { Coupons } from "../utils/coupons.js";
-import Swal from "sweetalert2";
+import { toast } from "sonner";
 
 const CartContext = createContext(null);
 
@@ -16,160 +16,54 @@ function pushHistory(history, cart) {
 function reducer(state, action) {
   switch (action.type) {
     case "ADD_ITEM": {
-  const { product } = action;
-  const existing = state.cart.find((i) => i.id === product.id);
-  const newQty = existing ? existing.qty + 1 : 1;
-  
-  const cart = existing
-    ? state.cart.map((i) => (i.id === product.id ? { ...i, qty: i.qty + 1 } : i))
-    : [...state.cart, { ...product, qty: 1 }];
-  
-  Swal.fire({
-    icon: 'success',
-    title: 'Added to Cart! 🛒',
-    html: `
-      <div>
-        <p><strong>${product.name || 'Item'}</strong></p>
-        <p>Quantity: <strong>${newQty}</strong></p>
-      </div>
-    `,
-    timer: 1500,
-    showConfirmButton: false,
-    toast: true,
-    position: 'top-end',
-  });
-  
-  return { ...state, cart, history: pushHistory(state.history, state.cart) };
-}
+      const { product } = action;
+      const existing = state.cart.find((i) => i.id === product.id);
+      const newQty = existing ? existing.qty + 1 : 1;
+
+      const cart = existing
+        ? state.cart.map((i) => (i.id === product.id ? { ...i, qty: i.qty + 1 } : i))
+        : [...state.cart, { ...product, qty: 1 }];
+
+      return { ...state, cart, history: pushHistory(state.history, state.cart) };
+    }
 
     case "DECREMENT_ITEM": {
-  const { id } = action;
-  const existing = state.cart.find((i) => i.id === id);
-  if (!existing) return state;
-  
-  const newQty = existing.qty - 1;
-  const isRemoving = newQty === 0;
-  
-  const cart = isRemoving
-    ? state.cart.filter((i) => i.id !== id)
-    : state.cart.map((i) => (i.id === id ? { ...i, qty: newQty } : i));
-  
-  // Only show alert when removing the item completely
-  if (isRemoving) {
-    Swal.fire({
-      icon: 'info',
-      title: 'Removed from Cart',
-      text: `${existing.name || 'Item'} has been removed`,
-      timer: 1500,
-      showConfirmButton: false,
-      toast: true,
-      position: 'top-end',
-      timerProgressBar: true,
-    });
-  }
-  // Optionally, you can skip the toast for simple decrements to avoid clutter
-  
-  return { ...state, cart, history: pushHistory(state.history, state.cart) };
-}
+      const { id } = action;
+      const existing = state.cart.find((i) => i.id === id);
+      if (!existing) return state;
 
-   case "REMOVE_ITEM": {
-  const { id } = action;
-  const existing = state.cart.find((i) => i.id === id);
-  
-  if (!existing) return state;
-  
-  const cart = state.cart.filter((i) => i.id !== id);
-  
-  // Detailed notification showing what was removed
-  Swal.fire({
-    icon: 'info',
-    title: 'Item Removed',
-    html: `
-      <div>
-        <p><strong>${existing.name || 'Item'}</strong></p>
-        <p>Quantity removed: <strong>${existing.qty}</strong></p>
-        <p style="color: #666; font-size: 0.9rem; margin-top: 0.5rem;">
-          Total: ₹${(existing.price * existing.qty).toFixed(2)}
-        </p>
-      </div>
-    `,
-    timer: 2000,
-    showConfirmButton: false,
-    toast: true,
-    position: 'top-end',
-    timerProgressBar: true,
-  });
-  
-  return { ...state, cart, history: pushHistory(state.history, state.cart) };
-}
+      const newQty = existing.qty - 1;
+      const isRemoving = newQty === 0;
 
-case "CLEAR_CART": {
-  const cartItems = state.cart;
-  
-  if (cartItems.length > 0) {
-    Swal.fire({
-      icon: 'success',
-      title: 'Cart Cleared!',
-      text: `${cartItems.length} items removed from your cart.`,
-      timer: 1500,
-      showConfirmButton: false,
-      toast: true,
-      position: 'top-end',
-    });
-  }
-  
-  return {
-    ...state,
-    cart: [],
-    appliedCoupon: null,
-    history: pushHistory(state.history, state.cart),
-  };
-}
+      const cart = isRemoving
+        ? state.cart.filter((i) => i.id !== id)
+        : state.cart.map((i) => (i.id === id ? { ...i, qty: newQty } : i));
 
-   case "UNDO": {
-  if (state.history.length === 0) return state;
-  
-  const newHistory = state.history.slice(0, -1);
-  const previousCart = state.history[state.history.length - 1];
-  const currentCart = state.cart;
-  
-  const prevIds = new Set(previousCart.map(i => i.id));
-  const currIds = new Set(currentCart.map(i => i.id));
-  
-  const addedItems = previousCart.filter(i => !currIds.has(i.id));
-  const removedItems = currentCart.filter(i => !prevIds.has(i.id));
-  
-  let html = '';
-  
-  if (addedItems.length > 0) {
-    html += `<div style="color: #2e7d32; margin-bottom: 0.5rem;">
-      <strong>Restored:</strong> ${addedItems.map(i => i.name).join(', ')}
-    </div>`;
-  }
-  
-  if (removedItems.length > 0) {
-    html += `<div style="color: #d32f2f; margin-bottom: 0.5rem;">
-      <strong>Removed:</strong> ${removedItems.map(i => i.name).join(', ')}
-    </div>`;
-  }
-  
-  if (!addedItems.length && !removedItems.length) {
-    html = 'Quantity adjustments have been undone.';
-  }
-  
-  Swal.fire({
-    icon: 'info',
-    title: '↺ Undo Complete',
-    html: html,
-    timer: 2500,
-    showConfirmButton: false,
-    toast: true,
-    position: 'top-end',
-    timerProgressBar: true,
-  });
-  
-  return { ...state, cart: previousCart, history: newHistory };
-}
+      return { ...state, cart, history: pushHistory(state.history, state.cart) };
+    }
+
+    case "REMOVE_ITEM": {
+      const { id } = action;
+      if (!state.cart.find((i) => i.id === id)) return state;
+      const cart = state.cart.filter((i) => i.id !== id);
+      return { ...state, cart, history: pushHistory(state.history, state.cart) };
+    }
+
+    case "CLEAR_CART": {
+      return {
+        ...state,
+        cart: [],
+        appliedCoupon: null,
+        history: pushHistory(state.history, state.cart),
+      };
+    }
+
+    case "UNDO": {
+      if (state.history.length === 0) return state;
+      const previousCart = state.history[state.history.length - 1];
+      const newHistory = state.history.slice(0, -1);
+      return { ...state, cart: previousCart, history: newHistory };
+    }
 
     case "SET_COUPON":
       return { ...state, appliedCoupon: action.code };
@@ -227,12 +121,22 @@ export function CartProvider({ children }) {
     canUndo: state.history.length > 0,
     itemCount,
     summary,
-    addItem: (product) => dispatch({ type: "ADD_ITEM", product }),
+    addItem: (product) => {
+      // Show toast BEFORE dispatching to avoid double-trigger in StrictMode
+      const existing = state.cart.find((i) => i.id === product.id);
+      const newQty = existing ? existing.qty + 1 : 1;
+
+      toast.success(`${product.name || 'Item'} added to cart`, {
+        duration: 1500,
+        id: `add-${product.id}`, // Unique ID to prevent duplicate toasts
+      });
+
+      dispatch({ type: "ADD_ITEM", product });
+    },
     decrementItem: (id) => dispatch({ type: "DECREMENT_ITEM", id }),
     removeItem: (id) => dispatch({ type: "REMOVE_ITEM", id }),
     clearCart: () => dispatch({ type: "CLEAR_CART" }),
     undo: () => dispatch({ type: "UNDO" }),
-    // Returns { ok, message } so the coupon form can show feedback.
     applyCoupon: (code) => {
       const coupon = Coupons.validate(code);
       if (!coupon) return { ok: false, message: "That code isn't valid." };

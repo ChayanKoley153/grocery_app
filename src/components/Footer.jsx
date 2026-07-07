@@ -7,46 +7,43 @@ export default function Footer() {
 
   return (
     <footer className="footer">
-      <div className="footer-top">
+      <div className="footer-container">
+        {/* Brand */}
         <div className="footer-brand">
-          <span className="logo">
-            Grocesory Store
-          </span>
-          <p className="footer-tagline">
-            Fresh groceries, fair prices, and a receipt that adds up —
-            literally.
+          <h2 className="footer-logo">🛒 Grocery Store</h2>
+          <p>
+            Fresh groceries delivered with quality, affordability, and care.
+            Shop daily essentials at the best prices.
           </p>
         </div>
 
-        <div className="footer-col">
-          <h4 className="footer-heading">Shop</h4>
-          <ul className="footer-list">
-            <li>
-              <Link to="/">All items</Link>
-            </li>
-            <li>
-              <Link to="/cart">Your basket</Link>
-            </li>
-          </ul>
+        {/* Shop */}
+        <div className="footer-column">
+          <h3>Shop</h3>
+          <Link to="/">Home</Link>
+          <Link to="/cart">Cart</Link>
         </div>
 
-        <div className="footer-col">
-          <h4 className="footer-heading">Categories</h4>
-          <ul className="footer-list">
-            {shopCategories.map((c) => (
-              <li key={c}>{c}</li>
-            ))}
-          </ul>
+        {/* Categories */}
+        <div className="footer-column">
+          <h3>Categories</h3>
+          {shopCategories.map((category) => (
+            <span key={category}>{category}</span>
+          ))}
         </div>
 
-        <div className="footer-col">
-          <h4 className="footer-heading">Good to know</h4>
-          <ul className="footer-list">
-            <li>Discounts unlock automatically at ₹500, ₹1000 & ₹2000</li>
-            <li>Have a code? Apply it at checkout in your basket</li>
-            <li>Made a mistake? Undo brings back your last change</li>
-          </ul>
+        {/* Information */}
+        <div className="footer-column">
+          <h3>Offers</h3>
+          <p>🎉 ₹500+ → 5% OFF</p>
+          <p>🎉 ₹1000+ → 10% OFF</p>
+          <p>🎉 ₹2000+ → 15% OFF</p>
+          <p>💳 Apply coupons in your cart.</p>
         </div>
+      </div>
+
+      <div className="footer-bottom">
+        © {year} Grocery Store • Built with ❤️ using React
       </div>
     </footer>
   );
